@@ -1,0 +1,18 @@
+/* Estilos globales mínimos.
+   Cada pantalla (login, docente...) tiene su propio CSS aislado con @scope. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
