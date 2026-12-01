@@ -30,7 +30,8 @@ const SECCIONES = [
   { id: "horario", label: "Horario", Icono: CalendarDays },
 ];
 
-const AMBIENTES = [
+// Respaldo por si la base aún no tiene salas; normalmente salen de la BD.
+const AMBIENTES_BASE = [
   "Laboratorio 305",
   "Aula 201",
   "Sala A",
@@ -43,6 +44,12 @@ const ELEMENTOS = [
   ["videobeam", "Video beam"],
   ["tablero", "Tablero"],
 ];
+
+// Salas administradas por la coordinación (entidad "salas")
+function obtenerAmbientes() {
+  const salas = obtenerBaseDatos().salas || [];
+  return salas.length ? salas.map((s) => s.nombre) : AMBIENTES_BASE;
+}
 
 const PERIODOS = [1, 2, 3, 4];
 
@@ -206,8 +213,8 @@ export default function Docente() {
   }
 
   function simularEscaneoQR() {
-    const ambiente =
-      AMBIENTES[Math.floor(Math.random() * AMBIENTES.length)];
+    const lista = obtenerAmbientes();
+    const ambiente = lista[Math.floor(Math.random() * lista.length)];
     setSala(ambiente);
     setMensaje(`¡QR leído correctamente! Ambiente: ${ambiente}`);
     setTipoMensaje("ok");
@@ -463,7 +470,7 @@ export default function Docente() {
                   required
                 >
                   <option value="">Seleccionar sala</option>
-                  {AMBIENTES.map((ambiente) => (
+                  {obtenerAmbientes().map((ambiente) => (
                     <option key={ambiente} value={ambiente}>
                       {ambiente}
                     </option>

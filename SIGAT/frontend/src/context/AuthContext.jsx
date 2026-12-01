@@ -1,5 +1,8 @@
-
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useState
+} from "react";
 
 import {
   iniciarSesion as iniciarSesionServicio,
@@ -12,28 +15,30 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [sesion, setSesion] = useState(() => obtenerSesion());
 
-  function iniciarSesionContexto(documento, password, rol) {
-    const nuevaSesion = iniciarSesionServicio(
+  async function iniciarSesion(documento, password, rol) {
+    const nuevaSesion = await iniciarSesionServicio(
       documento,
       password,
       rol
     );
 
     setSesion(nuevaSesion);
+
     return nuevaSesion;
   }
 
-  function cerrarSesionContexto() {
+  function cerrarSesion() {
     cerrarSesionServicio();
     setSesion(null);
   }
 
   const valor = {
-    usuario: sesion?.usuario ?? null,
-    token: sesion?.token ?? null,
+    sesion,
+    usuario: sesion?.usuario || null,
+    token: sesion?.token || null,
     autenticado: Boolean(sesion),
-    iniciarSesion: iniciarSesionContexto,
-    cerrarSesion: cerrarSesionContexto
+    iniciarSesion,
+    cerrarSesion
   };
 
   return (
@@ -48,7 +53,7 @@ export function useAuth() {
 
   if (!contexto) {
     throw new Error(
-      "useAuth debe utilizarse dentro de AuthProvider"
+      "useAuth debe utilizarse dentro de un AuthProvider."
     );
   }
 

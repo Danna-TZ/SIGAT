@@ -1,17 +1,56 @@
+import {
+  obtenerBaseDatos,
+  guardarBaseDatos
+} from "./dbService";
 
-import { obtenerBaseDatos } from "./dbService";
+import {
+  hashPassword,
+  verificarPassword
+} from "./passwordService";
 
 const CLAVE_SESION = "SIGAT_SESION";
 
-// Iniciar sesión mediante documento, contraseña y rol
-export function iniciarSesion(documento, password, rol) {
+// Convierte las contraseñas antiguas a hashes.
+// No elimina usuarios ni modifica las demás entidades.
+async function migrarContrasenas(bd) {
+  let huboCambios = false;
+
+  for (const usuario of bd.usuarios || []) {
+    if (usuario.passwordHash) {
+      // Si ya tiene hash, elimina cualquier contraseña antigua.
+      if (Object.prototype.hasOwnProperty.call(usuario, "password")) {
+        delete usuario.password;
+        huboCambios = true;
+      }
+
+      continue;
+    }
+
+    // Convierte las contraseñas antiguas que estaban en texto normal.
+    if (typeof usuario.password === "string" && usuario.password) {
+      usuario.passwordHash = await hashPassword(usuario.password);
+
+      delete usuario.password;
+
+      huboCambios = true;
+    }
+  }
+
+  if (huboCambios) {
+    guardarBaseDatos(bd);
+  }
+}
+
+export async function iniciarSesion(documento, password, rol) {
   const bd = obtenerBaseDatos();
 
-  const encontrado = bd.usuarios.find(
-    (u) =>
-      u.documento === documento.trim() &&
-      u.password === password &&
-      u.rol === rol
+  // Primero migramos las contraseñas antiguas.
+  await migrarContrasenas(bd);
+
+  const encontrado = (bd.usuarios || []).find(
+    (usuario) =>
+      usuario.documento === documento.trim() &&
+      usuario.rol === rol
   );
 
   if (!encontrado) {
@@ -20,7 +59,23 @@ export function iniciarSesion(documento, password, rol) {
     );
   }
 
-  // No guardar ni devolver la contraseña
+  if (encontrado.activo === false) {
+    throw new Error(
+      "Tu cuenta está desactivada. Comunícate con la coordinación."
+    );
+  }
+
+  const contrasenaValida = await verificarPassword(
+    password,
+    encontrado.passwordHash
+  );
+
+  if (!contrasenaValida) {
+    throw new Error(
+      "Documento o contraseña incorrectos para el rol seleccionado."
+    );
+  }
+
   const usuarioSeguro = {
     id: encontrado.id,
     usuario: encontrado.usuario,
@@ -29,7 +84,7 @@ export function iniciarSesion(documento, password, rol) {
     idReferencia: encontrado.idReferencia
   };
 
-  // Token ficticio para la simulación académica
+  // Token de demostración, no es un JWT real.
   const tokenSimulado =
     "SIGAT-DEMO-" +
     btoa(
@@ -52,26 +107,26 @@ export function iniciarSesion(documento, password, rol) {
   return sesion;
 }
 
-// Obtener la sesión actual
 export function obtenerSesion() {
-  const sesion = localStorage.getItem(CLAVE_SESION);
-
-  return sesion ? JSON.parse(sesion) : null;
+  try {
+    const sesion = localStorage.getItem(CLAVE_SESION);
+    return sesion ? JSON.parse(sesion) : null;
+  } catch {
+    localStorage.removeItem(CLAVE_SESION);
+    return null;
+  }
 }
 
-// Obtener el usuario autenticado
 export function obtenerUsuarioActual() {
   const sesion = obtenerSesion();
 
   return sesion ? sesion.usuario : null;
 }
 
-// Cerrar sesión
 export function cerrarSesion() {
   localStorage.removeItem(CLAVE_SESION);
 }
 
-// Comprobar si hay una sesión iniciada
 export function estaAutenticado() {
   return obtenerSesion() !== null;
 }

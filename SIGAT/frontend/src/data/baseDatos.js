@@ -1,6 +1,6 @@
 // Súbela cada vez que cambies la estructura o los datos iniciales:
 // el navegador reiniciará la base de datos simulada una sola vez.
-export const VERSION_BD = 2;
+export const VERSION_BD = 3;
 
 export const datosIniciales = {
 
@@ -44,25 +44,29 @@ export const datosIniciales = {
       id: 1,
       nombre: "Laura Patricia Gómez",
       documento: "1020304050",
-      correo: "laura@sigat.test"
+      correo: "laura@sigat.test",
+      especialidad: "Bases de Datos y Programación"
     },
     {
       id: 2,
       nombre: "Carlos Ospina",
       documento: "1020304051",
-      correo: "carlos@sigat.test"
+      correo: "carlos@sigat.test",
+      especialidad: "Redes"
     },
     {
       id: 3,
       nombre: "Marta Ríos",
       documento: "1020304052",
-      correo: "marta@sigat.test"
+      correo: "marta@sigat.test",
+      especialidad: "Matemáticas"
     },
     {
       id: 4,
       nombre: "Jorge Herrera",
       documento: "1020304053",
-      correo: "jorge@sigat.test"
+      correo: "jorge@sigat.test",
+      especialidad: "Inglés"
     }
   ],
 
@@ -102,6 +106,23 @@ export const datosIniciales = {
       idEstudiante: 1,
       parentesco: "Madre"
     }
+  ],
+
+  coordinadores: [
+    {
+      id: 1,
+      nombre: "Coordinación Académica",
+      documento: "9009009001",
+      correo: "coordinacion@sigat.test"
+    }
+  ],
+
+  salas: [
+    { id: 1, nombre: "Laboratorio 305" },
+    { id: 2, nombre: "Aula 201" },
+    { id: 3, nombre: "Sala A" },
+    { id: 4, nombre: "Aula 102" },
+    { id: 5, nombre: "Aula 103" }
   ],
 
   cursos: [
@@ -159,7 +180,10 @@ export const datosIniciales = {
     },
     { id: 4, idEstudiante: 1, idAsignatura: 3, idCurso: 1 },
     { id: 5, idEstudiante: 1, idAsignatura: 4, idCurso: 1 },
-    { id: 6, idEstudiante: 1, idAsignatura: 5, idCurso: 1 }
+    { id: 6, idEstudiante: 1, idAsignatura: 5, idCurso: 1 },
+    { id: 7, idEstudiante: 2, idAsignatura: 3, idCurso: 1 },
+    { id: 8, idEstudiante: 2, idAsignatura: 4, idCurso: 1 },
+    { id: 9, idEstudiante: 2, idAsignatura: 5, idCurso: 1 }
   ],
 
   docenteAsignatura: [
@@ -270,6 +294,41 @@ export const datosIniciales = {
 
   reservas: [],
   equipos: [],
-  novedades: [],
+  // Reportes de salas (los crean los docentes; el coordinador les da seguimiento)
+  novedades: [
+    {
+      id: 5, idDocente: 1, sala: "Laboratorio 305", estado: "Con novedad",
+      elementos: { pcs: false, sillas: true, aire: true, videobeam: false, tablero: true },
+      descripcion: "Tres PCs sin conexión a red, video beam con imagen borrosa.",
+      foto: "lab305.jpg", fecha: "2026-11-24T13:15:00.000Z",
+      seguimiento: { estado: "Pendiente", nota: "", actualizado: "2026-11-24" }
+    },
+    {
+      id: 4, idDocente: 2, sala: "Aula 201", estado: "Bueno",
+      elementos: { pcs: true, sillas: true, aire: true, videobeam: true, tablero: true },
+      descripcion: "Todo en perfecto estado.",
+      foto: null, fecha: "2026-11-23T15:30:00.000Z"
+    },
+    {
+      id: 3, idDocente: 1, sala: "Laboratorio 305", estado: "Con novedad",
+      elementos: { pcs: true, sillas: false, aire: true, videobeam: true, tablero: false },
+      descripcion: "Cinco sillas dañadas y tablero sin marcadores.",
+      foto: "sillas.jpg", fecha: "2026-11-20T12:50:00.000Z",
+      seguimiento: { estado: "En proceso", nota: "Se pidió reposición de sillas; faltan los marcadores.", actualizado: "2026-11-21" }
+    },
+    {
+      id: 2, idDocente: 3, sala: "Sala A", estado: "Bueno",
+      elementos: { pcs: true, sillas: true, aire: true, videobeam: true, tablero: true },
+      descripcion: "Conectividad estable, equipos en buen estado.",
+      foto: null, fecha: "2026-11-18T19:00:00.000Z"
+    },
+    {
+      id: 1, idDocente: 2, sala: "Laboratorio 305", estado: "Con novedad",
+      elementos: { pcs: true, sillas: true, aire: false, videobeam: true, tablero: true },
+      descripcion: "Aire acondicionado apagado.",
+      foto: null, fecha: "2026-11-16T14:20:00.000Z",
+      seguimiento: { estado: "Resuelta", nota: "Mantenimiento encendió y revisó el aire.", actualizado: "2026-11-17" }
+    }
+  ],
   mantenimientos: []
 };

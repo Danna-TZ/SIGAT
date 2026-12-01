@@ -4,6 +4,7 @@ import { useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Docente from "./pages/docente/Docente";
 import Estudiante from "./pages/estudiante/Estudiante";
+import Coordinador from "./pages/coordinador/Coordinador";
 import Login from "./pages/auth/Login";
 import PanelTemporal from "./components/PanelTemporal";
 
@@ -42,10 +43,7 @@ export default function App() {
         </Route>
 
         <Route element={<ProtectedRoute rolesPermitidos={["coordinador"]} />}>
-           <Route
-             path="/coordinador"
-             element={<PanelTemporal titulo="Panel del Coordinador" />}
-           />
+          <Route path="/coordinador" element={<Coordinador />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

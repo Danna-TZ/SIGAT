@@ -190,7 +190,8 @@ export default function Login() {
     });
   }
 
-  function manejarInicioSesion(e) {
+  // Ahora es asíncrona porque verifica el hash de la contraseña.
+  async function manejarInicioSesion(e) {
     e.preventDefault();
 
     setAlerta(null);
@@ -202,7 +203,7 @@ export default function Login() {
     setCargando(true);
 
     try {
-      const sesion = iniciarSesion(
+      const sesion = await iniciarSesion(
         documento,
         password,
         rolActual
@@ -276,7 +277,6 @@ export default function Login() {
       </header>
 
       <main className="main">
-
         {!rolActual ? (
           <section className="view" id="viewRoles">
             <div className="roles-head">
@@ -312,7 +312,6 @@ export default function Login() {
           </section>
         ) : (
           <section className="view" id="viewLogin">
-
             <div className="role-pill" id="rolePill">
               <span className="role-icon" id="pillIcon">
                 <IconoRol rol={rolActual} size={16} />
@@ -324,7 +323,6 @@ export default function Login() {
             </div>
 
             <section className="card">
-
               <div className="card-icon" id="cardIcon">
                 <IconoRol rol={rolActual} size={26} />
               </div>
@@ -353,7 +351,6 @@ export default function Login() {
                 noValidate
                 onSubmit={manejarInicioSesion}
               >
-
                 <div className="field">
                   <label htmlFor="documento">
                     Número de documento{" "}
@@ -546,7 +543,6 @@ export default function Login() {
                   Volver
                 </a>
               </div>
-
             </section>
           </section>
         )}
@@ -554,7 +550,6 @@ export default function Login() {
         <p className="legal">
           © 2026 SIGAT — Uso exclusivo de personal autorizado
         </p>
-
       </main>
     </div>
   );
