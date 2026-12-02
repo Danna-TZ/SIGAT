@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGAT - Portal Padre de Familia</title>
+  <link rel="stylesheet" href="stylep.css" />
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">SIGAT</span>
+      <span class="brand-badge">Padre de Familia</span>
+    </div>
+
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a href="#vista-inicio" class="active">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+        Inicio
+      </a>
+      <a href="#vista-notas">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Notas
+      </a>
+      <a href="#vista-comunicados">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Comunicados
+      </a>
+    </nav>
+
+    <div class="user-controls">
+      <span class="user-greeting">Hola, <strong>Carlos</strong></span>
+      <div class="avatar-sm">CM</div>
+      <a href="../inicio_sesion/index (2).html" class="btn-logout" id="btnSalir">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Salir
+      </a>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="container">
+
+    <!-- SECCIÓN 1: INICIO -->
+    <section id="vista-inicio" data-vista>
+      <div class="student-banner">
+        <div class="student-info">
+          <div class="avatar-lg">VR</div>
+          <div>
+            <h1>Valentina Ríos</h1>
+            <p>Curso: 10°A &middot; Doc: 10234002</p>
+          </div>
+        </div>
+        <div class="student-avg">4.7</div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="period-label">Período 1</div>
+          <div class="period-score">4.5</div>
+          <div class="period-status">Excelente</div>
+        </div>
+        <div class="card">
+          <div class="period-label">Período 2</div>
+          <div class="period-score">4.8</div>
+          <div class="period-status">Excelente</div>
+        </div>
+        <div class="card">
+          <div class="period-label">Período 3</div>
+          <div class="period-score">4.9</div>
+          <div class="period-status">Excelente</div>
+        </div>
+        <div class="card">
+          <div class="period-label">Período 4</div>
+          <div class="period-score">4.7</div>
+          <div class="period-status">Excelente</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <a href="#vista-notas" class="card action-card">
+          <div class="action-left">
+            <div class="icon-box icon-green">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="action-title">Ver notas completas</div>
+              <div class="action-sub">Detalle por período y materia</div>
+            </div>
+          </div>
+          <span class="chevron">&#8250;</span>
+        </a>
+
+        <a href="#vista-comunicados" class="card action-card">
+          <div class="action-left">
+            <div class="icon-box icon-amber">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <div>
+              <div class="action-title">Comunicados</div>
+              <div class="action-sub">2 mensajes nuevos</div>
+            </div>
+          </div>
+          <span class="chevron">&#8250;</span>
+        </a>
+
+        <div class="card action-card">
+          <div class="action-left">
+            <div class="icon-box icon-green">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="action-title">Asistencia</div>
+              <div class="action-sub">95% de asistencia</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: NOTAS -->
+    <section id="vista-notas" data-vista hidden>
+      <div class="page-header">
+        <div class="page-title-group">
+          <a href="#vista-inicio" class="btn-back">&#8592; Volver</a>
+          <h2 class="page-title">Notas &mdash; Valentina Ríos</h2>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="period-label">Promedio</div>
+          <div class="stat-value">4.7</div>
+        </div>
+        <div class="card">
+          <div class="period-label">Estado</div>
+          <div class="stat-value approved">Aprobado</div>
+        </div>
+        <div class="card">
+          <div class="period-label">Curso</div>
+          <div class="stat-value">10°A</div>
+        </div>
+        <div class="card">
+          <div class="period-label">Período Actual</div>
+          <div class="stat-value">4°</div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Materia</th>
+              <th>Período 1</th>
+              <th>Período 2</th>
+              <th>Período 3</th>
+              <th>Período 4</th>
+              <th>Promedio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Programación I</td>
+              <td class="grade-good">4.5</td>
+              <td class="grade-good">4.8</td>
+              <td class="grade-good">4.9</td>
+              <td class="grade-good">4.6</td>
+              <td class="grade-final">4.7</td>
+            </tr>
+            <tr>
+              <td>Bases de Datos</td>
+              <td class="grade-good">4.2</td>
+              <td class="grade-good">4.8</td>
+              <td class="grade-good">4.8</td>
+              <td class="grade-good">4.9</td>
+              <td class="grade-final">4.6</td>
+            </tr>
+            <tr>
+              <td>Redes</td>
+              <td class="grade-warn">3.8</td>
+              <td class="grade-good">4.0</td>
+              <td class="grade-good">4.3</td>
+              <td class="grade-good">4.5</td>
+              <td class="grade-final">4.2</td>
+            </tr>
+            <tr>
+              <td>Matemáticas</td>
+              <td class="grade-good">4.9</td>
+              <td class="grade-good">4.7</td>
+              <td class="grade-good">5.0</td>
+              <td class="grade-good">4.8</td>
+              <td class="grade-final">4.9</td>
+            </tr>
+            <tr>
+              <td>Inglés</td>
+              <td class="grade-good">4.3</td>
+              <td class="grade-good">4.5</td>
+              <td class="grade-good">4.6</td>
+              <td class="grade-good">4.7</td>
+              <td class="grade-final">4.5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: COMUNICADOS -->
+    <section id="vista-comunicados" data-vista hidden>
+      <div class="page-header">
+        <h2 class="page-title">Comunicados</h2>
+        <span class="badge-count">2 nuevos</span>
+      </div>
+
+      <div class="notice-list">
+        <article class="notice-card">
+          <div>
+            <div class="notice-title-row">
+              <span class="unread-dot"></span>
+              <h3 class="notice-title">Reunión de padres de familia</h3>
+              <span class="tag tag-importante">Importante</span>
+            </div>
+            <p class="notice-date">2024-06-25</p>
+          </div>
+          <span class="chevron">&#8250;</span>
+        </article>
+
+        <article class="notice-card">
+          <div>
+            <div class="notice-title-row">
+              <span class="unread-dot"></span>
+              <h3 class="notice-title">Entrega de boletines Período 4</h3>
+              <span class="tag tag-academico">Académico</span>
+            </div>
+            <p class="notice-date">2024-06-20</p>
+          </div>
+          <span class="chevron">&#8250;</span>
+        </article>
+
+        <article class="notice-card">
+          <div>
+            <div class="notice-title-row">
+              <h3 class="notice-title">Semana cultural SIGAT 2024</h3>
+              <span class="tag tag-evento">Evento</span>
+            </div>
+            <p class="notice-date">2024-06-15</p>
+          </div>
+          <span class="chevron">&#8250;</span>
+        </article>
+
+        <article class="notice-card">
+          <div>
+            <div class="notice-title-row">
+              <h3 class="notice-title">Actualización de datos de contacto</h3>
+              <span class="tag tag-admin">Administrativo</span>
+            </div>
+            <p class="notice-date">2024-06-10</p>
+          </div>
+          <span class="chevron">&#8250;</span>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra Inferior -->
+  <nav class="bottom-nav" aria-label="Navegación inferior">
+    <a href="#vista-inicio" class="active">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      Inicio
+    </a>
+    <a href="#vista-notas">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Notas
+    </a>
+    <a href="#vista-comunicados">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      Comunicados
+    </a>
+  </nav>
+
+  <script>
+    'use strict';
+
+    function mostrarVistaPadre() {
+      const hash = location.hash.slice(1) || 'vista-inicio';
+      const destino = document.getElementById(hash)?.hasAttribute('data-vista') ? hash : 'vista-inicio';
+      document.querySelectorAll('[data-vista]').forEach((sec) => {
+        sec.hidden = sec.id !== destino;
+      });
+      document.querySelectorAll('.top-nav a, .bottom-nav a').forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + destino);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      mostrarVistaPadre();
+      window.addEventListener('hashchange', mostrarVistaPadre);
+
+      document.getElementById('btnSalir')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (confirm('¿Deseas cerrar sesión?')) {
+          sessionStorage.removeItem('sigat_sesion');
+          window.location.href = '../inicio_sesion/index (2).html';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
