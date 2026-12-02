@@ -1,55 +1,22 @@
 import {
   obtenerBaseDatos,
-  guardarBaseDatos
+  protegerContrasenas
 } from "./dbService";
 
-import {
-  hashPassword,
-  verificarPassword
-} from "./passwordService";
+import { verificarPassword } from "./passwordService";
 
 const CLAVE_SESION = "SIGAT_SESION";
 
-// Convierte las contraseñas antiguas a hashes.
-// No elimina usuarios ni modifica las demás entidades.
-async function migrarContrasenas(bd) {
-  let huboCambios = false;
-
-  for (const usuario of bd.usuarios || []) {
-    if (usuario.passwordHash) {
-      // Si ya tiene hash, elimina cualquier contraseña antigua.
-      if (Object.prototype.hasOwnProperty.call(usuario, "password")) {
-        delete usuario.password;
-        huboCambios = true;
-      }
-
-      continue;
-    }
-
-    // Convierte las contraseñas antiguas que estaban en texto normal.
-    if (typeof usuario.password === "string" && usuario.password) {
-      usuario.passwordHash = await hashPassword(usuario.password);
-
-      delete usuario.password;
-
-      huboCambios = true;
-    }
-  }
-
-  if (huboCambios) {
-    guardarBaseDatos(bd);
-  }
-}
-
 export async function iniciarSesion(documento, password, rol) {
-  const bd = obtenerBaseDatos();
+  // Convierte a hash cualquier contraseña en texto plano pendiente
+  // (datos iniciales, cuentas nuevas o contraseñas cambiadas).
+  await protegerContrasenas();
 
-  // Primero migramos las contraseñas antiguas.
-  await migrarContrasenas(bd);
+  const bd = obtenerBaseDatos();
 
   const encontrado = (bd.usuarios || []).find(
     (usuario) =>
-      usuario.documento === documento.trim() &&
+      usuario.documento === String(documento).trim() &&
       usuario.rol === rol
   );
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
 import "./login.css";
@@ -91,7 +91,11 @@ export default function Login() {
     usuario
   } = useAuth();
 
-  const [rolActual, setRolActual] = useState(null);
+  // El rol elegido vive en la URL (/login?rol=docente) para que
+  // las flechas del navegador regresen a la selección de rol.
+  const [parametros, setParametros] = useSearchParams();
+  const rolParametro = parametros.get("rol");
+  const rolActual = ROLES[rolParametro] ? rolParametro : null;
   const [documento, setDocumento] = useState("");
   const [password, setPassword] = useState("");
   const [mostrarPassword, setMostrarPassword] = useState(false);
@@ -111,6 +115,8 @@ export default function Login() {
   ];
 
   useEffect(() => {
+    limpiarFormulario();
+
     if (rolActual) {
       documentoRef.current?.focus();
     }
@@ -126,8 +132,7 @@ export default function Login() {
   }
 
   function seleccionarRol(rol) {
-    setRolActual(rol);
-    limpiarFormulario();
+    setParametros({ rol });
   }
 
   function limpiarFormulario() {
@@ -140,8 +145,7 @@ export default function Login() {
   }
 
   function volverRoles() {
-    setRolActual(null);
-    limpiarFormulario();
+    setParametros({});
   }
 
   function manejarDocumento(e) {

@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import useSeccion from "../../hooks/useSeccion";
 import {
   House,
   Star,
@@ -64,7 +64,11 @@ function Clase({ clase }) {
 }
 
 export default function Estudiante() {
-  const [seccion, setSeccion] = useState("inicio");
+  const [seccion, setSeccion] = useSeccion(
+    "/estudiante",
+    SECCIONES.map((s) => s.id),
+    "inicio"
+  );
   const { usuario, cerrarSesion } = useAuth();
   const navigate = useNavigate();
 

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import useSeccion from "../../hooks/useSeccion";
 import {
   LayoutDashboard, GraduationCap, Users, User, BookOpen, CalendarDays, Star,
   ClipboardList, Bell, KeyRound, LogOut, Menu, X, LayoutGrid,
@@ -54,7 +55,11 @@ export default function Coordinador() {
   const { usuario, cerrarSesion } = useAuth();
   const navigate = useNavigate();
 
-  const [seccion, setSeccion] = useState("resumen");
+  const [seccion, setSeccion] = useSeccion(
+    "/coordinador",
+    MENU.flatMap((g) => g.items.map((i) => i[0])),
+    "resumen"
+  );
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [bd, setBd] = useState(() => leerBaseDatos());
   const [aviso, setAviso] = useState(null);

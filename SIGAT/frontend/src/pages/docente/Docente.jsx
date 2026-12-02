@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import useSeccion from "../../hooks/useSeccion";
 import {
   QrCode,
   BookOpen,
@@ -81,7 +82,11 @@ function claseNota(valor) {
 }
 
 export default function Docente() {
-  const [seccion, setSeccion] = useState("qr");
+  const [seccion, setSeccion] = useSeccion(
+    "/docente",
+    ["qr", "notas", "historial", "horario"],
+    "qr"
+  );
   const [sala, setSala] = useState("");
   const [estado, setEstado] = useState("");
   const [elementos, setElementos] = useState({
